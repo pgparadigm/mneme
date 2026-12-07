@@ -97,10 +97,10 @@
 </main>
 <script>
 (function () {
-  // The address changes whenever the Mac's tunnel restarts, so it is read from
-  // pointer.json, never written here. Only a Cloudflare quick-tunnel address is
-  // ever followed, whatever pointer.json says.
-  var DOOR = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
+  // The address is read from pointer.json, never written here, and only the
+  // Mac's own Tailscale Funnel address is ever followed, whatever pointer.json
+  // says (2026-12-07: Funnel replaced the Cloudflare quick tunnel).
+  var DOOR = /^https:\/\/ray-macbook-pro\.tail75ab9d\.ts\.net:10000$/;
   var plate = document.getElementById("plate");
   var note = document.getElementById("note"), hint = document.getElementById("hint");
   function asleep() {
