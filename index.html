@@ -111,16 +111,24 @@
   // page's check against it, though opening the address itself works.
   var target = null;
   function asleep() {
-    plate.firstChild.nodeValue = "Asleep";
-    note.textContent = "The archive is closed right now.";
-    hint.textContent = "Mnemosyne opens when its Mac is awake. Try again later.";
-    if (target) {
-      var a = document.createElement("a");
-      a.href = target + "/";
-      a.textContent = "Open it anyway";
-      hint.appendChild(document.createTextNode(" "));
-      hint.appendChild(a);
+    if (!target) {
+      plate.firstChild.nodeValue = "Asleep";
+      note.textContent = "The archive is closed right now.";
+      hint.textContent = "Mnemosyne opens when its Mac is awake. Try again later.";
+      return;
     }
+    // A failed check is not proof the Mac is asleep. Brave and Chrome block a
+    // public page's check against a private address, which the Funnel name is
+    // on any device running Tailscale (2026-12-13: Brave on the Mac itself said
+    // Asleep while the archive was open). So say what is known, lead with the way in.
+    plate.firstChild.nodeValue = "Can't check";
+    note.textContent = "This browser could not confirm the archive is awake.";
+    hint.textContent = "";
+    var a = document.createElement("a");
+    a.href = target + "/";
+    a.textContent = "Open the archive";
+    hint.appendChild(a);
+    hint.appendChild(document.createTextNode(". If it does not open, its Mac is asleep. Try again later."));
   }
   fetch("pointer.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
